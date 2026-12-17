@@ -1,8 +1,8 @@
-# dsh-bridge（Antigravity ↔ DSH 联动插件）
+# dsh-bridge（Antigravity ↔ DeepSeek Harness 专用桥接插件）
 
-> **免责与非官方声明**：本项目为独立第三方社区插件，与Google / Antigravity及DeepSeek / DSH官方无隶属关系。插件仅通过本机官方`@agents-anywhere/dsh-agent-bridge`（MeshCall + ACP v1）开放协议在本地回环地址（`127.0.0.1`）通信，不收集、上传或暴露任何凭证与数据。
+> **非官方与定位声明**：本项目为**独立第三方社区插件，与Google Antigravity官方及DeepSeek官方均无任何隶属关系，也不同于官方内置或官方发布的通用客户端**。本插件定位单一明确：**专门用于在Antigravity（Gemini）与本机DeepSeek Harness（DSH Desktop）之间建立本地桥接联动**，仅通过本机回环地址（`127.0.0.1`）调用DSH官方开放的`@agents-anywhere/dsh-agent-bridge`（MeshCall + ACP v1）协议，不收集、上传或暴露任何凭证与数据。
 
-零外部依赖、高可移植的Antigravity本地插件，通过DSH官方`@agents-anywhere/dsh-agent-bridge`（MeshCall Router + ACP v1）让Antigravity（Gemini）直接调度本机DSH Desktop执行任务、实时同步会话、处理审批/提问与中途插话。
+零外部依赖、高可移植的Antigravity本地插件，专门用于对接本机**DeepSeek Harness（DSH Desktop）**，让Antigravity（Gemini）直接调度本机DSH执行任务、实时同步会话、处理审批/提问与中途插话。
 
 ## 特性
 
