@@ -1,0 +1,10 @@
+{
+  "name": "dsh-bridge",
+  "displayName": "DSH Agent Bridge",
+  "description": "Portable MCP bridge connecting Antigravity to local DSH Desktop via @agents-anywhere/dsh-agent-bridge (MeshCall + ACP v1). Zero npm dependencies, auto-discovers local endpoints without hardcoding ports or tokens.",
+  "suggestedPrompts": [
+    "检查本机DSH桥接状态并列出最近的DSH会话",
+    "让DSH在当前目录新建会话并分析最近的改动",
+    "接管指定DSH会话并查看当前进展"
+  ]
+}

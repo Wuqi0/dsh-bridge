@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "dsh-bridge": {
+      "command": "node",
+      "args": ["server/index.mjs"],
+      "cwd": "."
+    }
+  }
+}
