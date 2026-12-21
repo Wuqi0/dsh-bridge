@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.1.2 (2026-12-21)
+- Increase default `wait-session.mjs` timeout from 30 minutes (`1800s`) to 60 minutes (`3600s`) for ultra-long stability runs.
+- Add unique per-turn `runId` (`<pid>-<turnId>-<ts>`) and `--run <runId>` exact matching in `wait-session.mjs` to eliminate any cross-restart stale state file race conditions (fully backwards-compatible with `--turn`).
+
 ## v1.1.1 (2026-12-16)
 - Compact `dsh_set_config` response via `summarizeConfigOptions()` instead of returning full model option lists.
 - Add optional `permission` parameter to `dsh_send_task` to avoid extra `dsh_set_config` round-trips.

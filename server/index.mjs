@@ -3,7 +3,7 @@ import { TOOLS, executeTool, shutdownClient } from "./tools.mjs";
 
 const SERVER_INFO = {
   name: "dsh-bridge",
-  version: "1.1.1"
+  version: "1.1.2"
 };
 
 const SUPPORTED_PROTOCOL_VERSIONS = new Set(["2025-03-26", "2024-11-05"]);

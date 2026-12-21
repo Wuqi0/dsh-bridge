@@ -5,7 +5,7 @@
  * or requires user interaction (permission/question).
  *
  * Usage:
- *   node scripts/wait-session.mjs --session <sessionId> [--turn <turnId>] [--timeout <sec>]
+ *   node scripts/wait-session.mjs --session <sessionId> [--run <runId>] [--turn <turnId>] [--timeout <sec>]
  */
 
 import fs from "node:fs";
@@ -13,15 +13,17 @@ import os from "node:os";
 import path from "node:path";
 
 function parseArgs(argv) {
-  const out = { sessionId: null, minTurn: 0, timeoutSec: 1800, pollMs: 500 };
+  const out = { sessionId: null, runId: null, minTurn: 0, timeoutSec: 3600, pollMs: 500 };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if ((a === "--session" || a === "-s") && argv[i + 1]) {
       out.sessionId = argv[++i];
+    } else if ((a === "--run" || a === "-r") && argv[i + 1]) {
+      out.runId = argv[++i];
     } else if ((a === "--turn" || a === "-t") && argv[i + 1]) {
       out.minTurn = Number.parseInt(argv[++i], 10) || 0;
     } else if (a === "--timeout" && argv[i + 1]) {
-      out.timeoutSec = Math.max(5, Number.parseInt(argv[++i], 10) || 1800);
+      out.timeoutSec = Math.max(5, Number.parseInt(argv[++i], 10) || 3600);
     } else if (!a.startsWith("-") && !out.sessionId) {
       out.sessionId = a;
     }
@@ -68,6 +70,7 @@ function formatCompactResult(state, stateFile) {
   return {
     sessionId: state.sessionId,
     turnId: state.turnId ?? null,
+    runId: state.runId ?? null,
     status: state.status,
     title: state.title ?? null,
     text,
@@ -84,7 +87,9 @@ function formatCompactResult(state, stateFile) {
 
 const args = parseArgs(process.argv.slice(2));
 if (!args.sessionId) {
-  console.error("Usage: node wait-session.mjs --session <sessionId> [--turn <turnId>] [--timeout <sec>]");
+  console.error(
+    "Usage: node wait-session.mjs --session <sessionId> [--run <runId>] [--turn <turnId>] [--timeout <sec>]"
+  );
   process.exit(2);
 }
 
@@ -130,7 +135,8 @@ function checkOnce() {
   if (!state) return;
 
   const turnId = Number(state.turnId) || 0;
-  if (turnId >= args.minTurn && state.status && state.status !== "running") {
+  const matched = args.runId ? state.runId === args.runId : turnId >= args.minTurn;
+  if (matched && state.status && state.status !== "running") {
     console.log(JSON.stringify(formatCompactResult(state, stateFile), null, 2));
     process.exit(0);
   }

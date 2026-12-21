@@ -16,7 +16,8 @@ export function shutdownClient() {
 
 function attachWaitHelper(snapshot) {
   if (!snapshot || snapshot.status !== "running") return snapshot;
-  const cmd = `node "${WAIT_SCRIPT_PATH}" --session "${snapshot.sessionId}" --turn ${snapshot.turnId || 0}`;
+  const runFlag = snapshot.runId ? ` --run "${snapshot.runId}"` : "";
+  const cmd = `node "${WAIT_SCRIPT_PATH}" --session "${snapshot.sessionId}"${runFlag} --turn ${snapshot.turnId || 0}`;
   return {
     ...snapshot,
     waitCommand: cmd,

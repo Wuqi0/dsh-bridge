@@ -125,6 +125,7 @@ class SessionTracker {
   constructor(sessionId) {
     this.sessionId = sessionId;
     this.turnId = 0;
+    this.runId = null;
     this.status = "idle"; // idle | running | needs_interaction | completed | error | cancelled
     this.activePromptCount = 0;
     this.text = "";
@@ -173,6 +174,7 @@ class SessionTracker {
 
   startNewTurn() {
     this.turnId += 1;
+    this.runId = `${process.pid}-${this.turnId}-${Date.now().toString(36)}`;
     this.activePromptCount += 1;
     this.status = this.pendingInteractions.size > 0 ? "needs_interaction" : "running";
     this.text = "";
@@ -180,7 +182,7 @@ class SessionTracker {
     this.toolCalls.clear();
     this.lastResult = null;
     this.lastError = null;
-    this.pushEvent("turn_started", { turnId: this.turnId });
+    this.pushEvent("turn_started", { turnId: this.turnId, runId: this.runId });
     this.persistState();
   }
 
@@ -350,6 +352,7 @@ class SessionTracker {
     return {
       sessionId: this.sessionId,
       turnId: this.turnId,
+      runId: this.runId,
       status: this.status,
       title: this.title,
       text: this.text,

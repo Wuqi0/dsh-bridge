@@ -18,7 +18,7 @@
 2. 目标电脑已安装**Node.js 22+**（终端执行`node -v`确认）。
 
 ### 方式A：一键安装脚本（推荐）
-解压`dsh-bridge-v1.1.1.zip`后，进入解压出的`dsh-bridge`目录：
+解压`dsh-bridge-v1.1.2.zip`后，进入解压出的`dsh-bridge`目录：
 - **Windows（PowerShell）**：
   ```powershell
   powershell -ExecutionPolicy Bypass -File .\install.ps1
